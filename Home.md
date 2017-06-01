@@ -10,6 +10,6 @@ It features:
 * particle systems
 * instanced rendering
 
-Here is a screenshot of TestBench0, showing particles and shadow mapping.
+Here is a screenshot of TestBench0, showing instanced asteroids, shadows, the shadow mapping layer, and a particle system (the colored cubes):
 
 [[images/testbench0_screenshot1.jpg]]
