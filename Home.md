@@ -7,5 +7,9 @@ It features:
 * loaders for OBJ and MD5MESH file formats
 * cascading shadow mapping
 * skeletal animation (from MD5MESH)
+* particle systems
+* instanced rendering
+
+Here is a screenshot of TestBench0, showing particles and shadow mapping.
 
 [[images/testbench0_screenshot1.jpg]]
