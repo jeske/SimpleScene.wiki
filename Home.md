@@ -24,3 +24,6 @@ This demo has instanced asteroids, shadows, the shadow mapping layer, and a part
 
 ### TestBench1
 
+This demo has several animated skeletons, loaded from the MD5MESH format.
+
+[[images/testbench1_screenshot1.jpg]]
