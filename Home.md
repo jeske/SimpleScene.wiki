@@ -10,6 +10,11 @@ It features:
 * particle systems
 * instanced rendering
 
+Here are some articles about SimpleScene:
+* [SimpleScene: 3d scene manager in C# and OpenTK](https://www.codeproject.com/Articles/798054/SimpleScene-d-scene-manager-in-Csharp-and-OpenTK)
+* [Dynamic Bounding Volume Hierarchy in C#](https://www.codeproject.com/Articles/832957/Dynamic-Bounding-Volume-Hiearchy-in-Csharp)
+* 
+
 Here is a screenshot of `TestBench0`, showing instanced asteroids, shadows, the shadow mapping layer, and a particle system (the colored cubes):
 
 [[images/testbench0_screenshot1.jpg]]
