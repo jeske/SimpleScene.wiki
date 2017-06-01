@@ -8,3 +8,4 @@ It features:
 * cascading shadow mapping
 * skeletal animation (from MD5MESH)
 
+[[images/testbench0_screenshot1.jpg]]
