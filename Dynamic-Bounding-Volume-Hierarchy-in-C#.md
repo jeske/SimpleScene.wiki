@@ -117,7 +117,7 @@ ssBVH handles more than one GO object per leaf (LEAF_OBJ_MAX), however, dynamic 
 
 # References
 
-* [Fast Effective BVH Updates for Animated Scenes](https://hwrt.cs.utah.edu/papers/hwrt_rotations.pdf)
+* [Fast Effective BVH Updates for Animated Scenes](https://github.com/jeske/SimpleScene/blob/master/hwrt_rotations.pdf)
 * [Difference between BVH and Octree/KD-tree](https://computergraphics.stackexchange.com/questions/7828/difference-between-bvh-and-octree-k-d-trees)
 
 # License
