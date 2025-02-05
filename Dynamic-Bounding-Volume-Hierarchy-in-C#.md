@@ -57,3 +57,69 @@ public interface SSBVHNodeAdaptor<GO> {
     ssBVHNode<GO> getLeaf(GO obj);                         // retrieve the leaf mapping
 }
 ```
+
+Once an adaptor has been implemented for your object type, ssBVH may be instantiated. You may either provide a list of objects to add in bulk (which is faster), or you may add them one at a time. You also need to hook your scene to call ssBVH<GO>.addObject(GO obj) and ssBVH<GO>.removeObject(GO obj) when objects are added or removed from the scene. Here is an example of how the BVH is instantiated with SimpleScene SSObject.
+
+```
+if (addObjectInBulk) {
+    // full BVH build
+    worldBVH = new ssBVH<SSObject>(new SSObjectBVHNodeAdaptor(),mainScene.Objects);
+} else {
+    // incremental BVH build...
+    worldBVH = new ssBVH<SSObject>(new SSObjectBVHNodeAdaptor(), new List<SSObject>());
+    mainScene.objects.ForEach( o => worldBVH.addObject(o) );
+}
+```
+
+# Handling Dynamic Updates
+
+If you wish the BVH to handle dynamic updates, then each time your object moves, you call the change notify function on it's bvh leaf : ssBVHNode<GO>.refit_ObjectChanged(ssBVHNodeAdaptor<GO> adaptor, GO obj), this quickly and conservatively expands the BVH to handle the node-update, at the cost of efficiency. An additional function is provided ssBVH<GO>.optimize(), which attempts to perform tree-rotations to optimize the BVH, in the case where objects have moved far enough to create inefficient volume overlaps. While optimze() is very fast, it is more efficient to make many changes and then perform a single optimize, than it is to optimize after every object update. For example, in a game-loop, you would call optimize() only once per frame. Below is a sample of a game-like update loop, including the BVH optimize.
+
+```
+void OnUpdateFrame(FrameEventArgs e) {
+   float fElapsedTimeMS = (float)(e.Time * 1000.0);
+
+   // update 3d objects.. 
+
+   mainScene.Update(fElapsedTimeMS);
+
+   // restructure the BVH.. only once per frame
+   worldBVH.optimize();
+}
+```
+
+# Performing BVH accelerated queries
+
+Now that the BVH is built, and optimized for any updates, it can accelerate queries into the 3d volume. For example, to find objects potentially hit by a ray, ssBVH<GO>.traverse(SSRay) returns a list of ssBVHNode<GO> intersecting the ray, which in turn contain objects which can be considered for intersection. When there are a large number of objects, this is much more efficient than testing all objects in a scene. For example, in one test with 80k objects, traverseRay typically hit only 100 BVH nodes, resulting in 800-times fewer hit-tests. 
+
+```
+List<ssBVHNode<GO>> hits = gameMode.worldBVH.traverse(ray);
+```
+
+Other overloads of ssBVH<GO>.traverse() provide intersection with an Axis Aligned Bounding Box (AABB), as well as a functional traverse where any match-test delegate function may be provided. 
+
+# Other useful tools
+
+Example code is also provided with SimpleScene that renders out BVH nodes, optionally highlighting a set of them. For example, this code projects a ray, then highlights every BVH node touched by the ray, using the supplied SSBVHRender class. 
+
+```
+var hits = gameMode.worldBVH.traverseRay(ray);
+gameMode.worldBVH_visual.highlightNodes.Clear();
+Console.WriteLine("click hit {0} BVH nodes", hits.Count);
+foreach ( var hit in hits ) {
+   gameMode.worldBVH_visual.highlightNodes.Add(hit);
+}
+```
+
+# Notes and Future Work
+
+ssBVH handles more than one GO object per leaf (LEAF_OBJ_MAX), however, dynamic updates only work efficiently if the BVH has only one node per leaf. Future work will include code to split and merge leaf nodes, to allow tree-restructuring to work effectively when each leaf node holds multiple objects. 
+
+# References
+
+* [Fast Effective BVH Updates for Animated Scenes](https://hwrt.cs.utah.edu/papers/hwrt_rotations.pdf)
+* [Difference between BVH and Octree/KD-tree](https://computergraphics.stackexchange.com/questions/7828/difference-between-bvh-and-octree-k-d-trees)
+
+# License
+
+This article, along with any associated source code and files, is licensed under [The Apache License, Version 2.0](http://www.opensource.org/licenses/apache2.0.php)
