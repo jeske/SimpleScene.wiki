@@ -282,7 +282,7 @@ Having trouble understanding part of the code? Want advice about how to add a sp
 
 # References
 
-* SimpleScene Dynamic Bounding Volume Hiearchy in C#
+* S[[Dynamic-Bounding-Volume-Hierarchy-in-C#]]
 * [OpenTK](http://www.opentk.com/), and [OpenTK github](https://github.com/opentk/opentk) - managed OpenGL wrapper
 * [Official OpenGL Wiki](http://www.opengl.org/wiki/Main_Page)
 * [GLSL Single-Pass Wireframes](http://strattonbrazil.blogspot.com/2011/09/single-pass-wireframe-rendering_10.html)
