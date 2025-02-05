@@ -16,7 +16,7 @@ SimpleScene is an educational 3d scene manager in C# and OpenGL / OpenTK.
 * [SimpleScene: 3d scene manager in C# and OpenTK](https://www.codeproject.com/Articles/798054/SimpleScene-d-scene-manager-in-Csharp-and-OpenTK)
 * [Dynamic Bounding Volume Hierarchy in C#](https://www.codeproject.com/Articles/832957/Dynamic-Bounding-Volume-Hiearchy-in-Csharp)
 
-* [[DynamicBoundingVolumeInC#]]
+* [[DynamicBoundingVolumeInC# Dynamic Bounding Volume Hierarchy in C#]]
 
 
 ### TestBench0
