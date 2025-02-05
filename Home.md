@@ -11,7 +11,7 @@ SimpleScene is an educational 3d scene manager in C# and OpenGL / OpenTK.
 * particle systems
 * instanced rendering
 
-### Articles
+### Wiki Articles
 
 * [[SimpleSceneIntro]]
 * [[Dynamic Bounding Volume Hierarchy in C#]]
