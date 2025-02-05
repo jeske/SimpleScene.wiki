@@ -55,7 +55,7 @@ SimpleScene includes an example WavefrontOBJLoader program, which loads a sample
 
 The rendering for WavefrontOBJLoader is split into three different scenes. A scene is a set of objects which are rendered together, into the same camera and screen viewport projection. These are declared in Main.cs, and setup in Main_setupScene.cs:
 
-```
+```C#
         SSScene scene;
         SSScene hudScene;
         SSScene environmentScene;
@@ -282,7 +282,7 @@ Having trouble understanding part of the code? Want advice about how to add a sp
 
 # References
 
-* S[[Dynamic-Bounding-Volume-Hierarchy-in-C#]]
+* [[Dynamic-Bounding-Volume-Hierarchy-in-C#]]
 * [OpenTK](http://www.opentk.com/), and [OpenTK github](https://github.com/opentk/opentk) - managed OpenGL wrapper
 * [Official OpenGL Wiki](http://www.opengl.org/wiki/Main_Page)
 * [GLSL Single-Pass Wireframes](http://strattonbrazil.blogspot.com/2011/09/single-pass-wireframe-rendering_10.html)
