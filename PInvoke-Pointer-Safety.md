@@ -1,4 +1,5 @@
 Replacing IntPtr with unsafe struct pointers.
+(Originally published on CodeProject circa 2000)
 
 # Introduction 
 
